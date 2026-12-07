@@ -1,12 +1,15 @@
 """Phase 3: does assigning bands from the MEAN household bias revenue and the
 adoption penalty?
 
-tariff_revenue() applies each month's band to the mean household's
+model.tariff_revenue() applies each month's band to the mean household's
 consumption. Under a non-linear schedule that is not the same as billing every
 household on its own consumption (Jensen's inequality): Rwanda's telescopic
 schedule is convex, so mean-household billing UNDERSTATES revenue; Kenya's
 non-telescopic steps are neither convex nor concave, so the sign is an
-empirical question.
+empirical question. The error is largest when only some households cook, so
+the finance model now bills every household on its own use
+(model.household_revenue, cfg['tariff']['billing'] = "household"); this module
+keeps the comparison of the two methods.
 
 Household consumption = non-cooking (household_noncooking_monthly: Bernoulli
 draws on MTF ownership, rescaled so the village total equals the RAMP
@@ -17,8 +20,7 @@ reported here is a lower bound.
 import numpy as np
 import pandas as pd
 
-from load_builder import build_cooking_load, household_noncooking_monthly
-from model import MONTH_EDGES, _band_rate
+from model import _band_rate
 from run_scenarios import make_load_builder
 
 
@@ -29,19 +31,8 @@ def bill(kwh, t):
 def household_monthly(cfg, n, penetration, phi, seed, year=1):
     """(n, 12) kWh per household per month in project year `year`. Appliance
     use and cooking grow at their own rates (cfg['demand'])."""
-    g = (1 + cfg["demand"]["annual_growth_rate"]) ** (year - 1)
-    gc = (1 + cfg["demand"].get("cooking_growth_rate",
-                                cfg["demand"]["annual_growth_rate"])) ** (year - 1)
-    b = make_load_builder(cfg, n, penetration, phi, seed)
-    agg_month = np.array([b.noncooking[a:z].sum() for a, z in
-                          zip(MONTH_EDGES[:-1], MONTH_EDGES[1:])])
-    nc = household_noncooking_monthly(cfg["appliances"], n, seed)
-    nc *= (agg_month / nc.sum(axis=0).clip(min=1e-12))[None, :]
-    _, cook = build_cooking_load(n, penetration, phi, seed=seed,
-                                 return_household_monthly=True)
-    hh = nc * g
-    hh[:len(cook)] += cook * gc          # cooking households are the first n_cook
-    return hh
+    nc, ck = make_load_builder(cfg, n, penetration, phi, seed).households_monthly(year)
+    return nc + ck                       # cooking households are the first n_cook
 
 
 def check(cfg, n=300, penetration=1.0, phi=0.0, seed=42, years=(1, 10, 20)):

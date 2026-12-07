@@ -299,6 +299,25 @@ def _band_rate(monthly_kwh_per_hh, t):
     return cost / monthly_kwh_per_hh if monthly_kwh_per_hh > 0 else bands[0][1]
 
 
+def band_rates(monthly_kwh, t):
+    """_band_rate for an array of monthly uses (one per household and month)."""
+    k = np.asarray(monthly_kwh, dtype=float)
+    bands = t.get("bands")
+    if not bands:
+        return np.full(k.shape, t["flat_rate_per_kwh"], dtype=float)
+    uppers = np.array([u for u, _ in bands], dtype=float)
+    rates = np.array([r for _, r in bands], dtype=float)
+    if not t.get("telescopic", False):
+        # first band whose upper limit is at or above the month's use
+        return rates[np.minimum(np.searchsorted(uppers, k, side="left"), len(rates) - 1)]
+    cost, lower = np.zeros_like(k), 0.0
+    for upper, rate in bands:
+        cost += rate * np.clip(k - lower, 0.0, upper - lower)
+        lower = upper
+    cost += rates[-1] * np.clip(k - lower, 0.0, None)
+    return np.where(k > 0, cost / np.where(k > 0, k, 1.0), rates[0])
+
+
 def _tou_discount(t, tariff_mode):
     discount = np.zeros(HOURS)
     if tariff_mode == "tou":
@@ -316,8 +335,11 @@ def tariff_revenue(served_kw, cfg, tariff_mode, n_households=None):
     20 kWh/month moves a household from Rwf 89 to Rwf 310 per kWh, so adoption
     itself changes the price paid. A flat rate cannot represent that.
 
-    Band assignment uses the MEAN household. Phase 3's household_bands module
-    measures the error this introduces under a non-linear schedule.
+    Band assignment here uses the MEAN household. simulate() uses it only for
+    flat tariffs, for load builders that carry no household detail, and when
+    cfg['tariff']['billing'] == "mean"; otherwise each household is billed on
+    its own monthly use (household_revenue). household_bands.py measures the
+    error the mean-household method makes under a non-linear schedule.
     """
     t = cfg["tariff"]
     discount = _tou_discount(t, tariff_mode)
@@ -335,6 +357,53 @@ def tariff_revenue(served_kw, cfg, tariff_mode, n_households=None):
         rate = np.maximum(base - discount[a:b], 0.0)
         revenue += float((seg * rate).sum())
     return revenue * t["collection_rate"]
+
+
+def household_revenue(hh_kwh, hh_day_kwh, cfg, tariff_mode):
+    """Revenue for one year with every household billed on its OWN monthly use.
+
+    hh_kwh: (n, 12) served kWh per household and month. hh_day_kwh: the part of
+    it in the daytime discount window (only used when tariff_mode == "tou").
+    Each household's monthly use sets its own band (Rwanda: its own blocks);
+    a daytime discount lowers that household's price for its daytime units,
+    never below zero, as tariff_revenue() does for the mean household.
+    """
+    t = cfg["tariff"]
+    rate = band_rates(hh_kwh, t)
+    d = t["daytime_discount_per_kwh"] if tariff_mode == "tou" else 0.0
+    day = np.asarray(hh_day_kwh, dtype=float) if d else 0.0
+    rev = rate * (hh_kwh - day) + np.maximum(rate - d, 0.0) * day
+    return float(np.sum(rev) * t["collection_rate"])
+
+
+def household_served_monthly(served_hh, parts, hh_parts, day_mask=None):
+    """Split a year of served household energy among households, by month.
+
+    served_hh: 8760 kW served to households. parts: {name: 8760 kW demand}
+    for each kind of household load (appliances, cooking), summing to the
+    household demand. hh_parts: {name: (n, 12) kWh demand per household and
+    month} for the same kinds. Each hour's served energy is shared between
+    the kinds in proportion to their demand that hour (unserved energy falls
+    on both alike); within a month, each kind's served energy is shared among
+    households in proportion to their demand of that kind. Returns (n, 12)
+    served kWh, and the part of it inside day_mask (or None).
+    """
+    total = sum(parts.values())
+    frac = np.divide(served_hh, total, out=np.zeros_like(total, dtype=float),
+                     where=total > 0)
+    n = next(iter(hh_parts.values())).shape[0]
+    hh_kwh = np.zeros((n, 12))
+    hh_day = np.zeros((n, 12)) if day_mask is not None else None
+    for name, demand in parts.items():
+        served = demand * frac
+        month = np.add.reduceat(served, MONTH_EDGES[:-1])
+        d_hh = hh_parts[name]
+        share = np.divide(d_hh, d_hh.sum(axis=0), out=np.zeros_like(d_hh),
+                          where=d_hh.sum(axis=0) > 0)
+        hh_kwh += share * month[None, :]
+        if day_mask is not None:
+            hh_day += share * np.add.reduceat(served * day_mask, MONTH_EDGES[:-1])[None, :]
+    return hh_kwh, hh_day
 
 
 def capex(cfg, sizing):
@@ -548,8 +617,27 @@ def simulate(cfg, sizing, load_builder, resource, tariff_mode="flat",
                                * t["collection_rate"])
         else:
             served_hh, rev_anchor = served, 0.0
-        rev_hh = tariff_revenue(served_hh, cfg, tariff_mode,
-                                sizing.get("households", sizing.get("connections")))
+        n_bill = sizing.get("households", sizing.get("connections"))
+        hh_monthly = getattr(load_builder, "households_monthly", None)
+        if (t.get("bands") and hh_monthly is not None
+                and t.get("billing", "household") == "household"):
+            # each household billed on its own monthly use
+            nc_hh, ck_hh = hh_monthly(y)
+            n_rows = nc_hh.shape[0]
+            scale = n_rows / n_bill if n_bill else 1.0
+            day_mask = (_tou_discount(t, tariff_mode) > 0) if tariff_mode == "tou" else None
+            hh_kwh, hh_day = household_served_monthly(
+                served_hh,
+                {"appliances": load_builder.noncooking_in_year(y),
+                 "cooking": load_builder.cooking_in_year(y)},
+                {"appliances": nc_hh, "cooking": ck_hh}, day_mask)
+            # with more connections than simulated households, each simulated
+            # household stands for several connections sharing its energy
+            rev_hh = household_revenue(hh_kwh * scale,
+                                       None if hh_day is None else hh_day * scale,
+                                       cfg, tariff_mode) / scale
+        else:
+            rev_hh = tariff_revenue(served_hh, cfg, tariff_mode, n_bill)
         annual.append({
             "year": y,
             "served_kwh": served.sum(),

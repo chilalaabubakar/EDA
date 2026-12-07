@@ -52,7 +52,13 @@ BASE_CFG = {
            "daytime_discount_per_kwh":0.0,"daytime_window_hours":[9,16],
            "collection_rate":0.90,
            # price paid by a commercial (anchor) customer, where one is modelled
-           "anchor_rate_per_kwh":None},
+           "anchor_rate_per_kwh":None,
+           # "household": each household is billed on its own monthly use, so
+           # its own use sets its band (model.household_revenue). "mean": every
+           # household is billed as the village's average household, the
+           # method used before; it understates income when only some
+           # households cook (household_bands.py).
+           "billing":"household"},
  # The base case has no generator (solar and battery only). A backup diesel
  # generator exists only as a sensitivity case: see "generator" below.
  # The limit is enforced on the WORST project year of the full simulation, not

@@ -21,18 +21,39 @@ import pandas as pd
 HOURS = 8760
 
 from expansion import size_design
-from load_builder import build_cooking_load, build_noncooking_load
-from model import simulate
+from load_builder import (build_cooking_load, build_noncooking_load,
+                          household_noncooking_monthly)
+from model import MONTH_EDGES, simulate
 
 _COOK_CACHE = {}
 
 
-def cooking_load(n_households, penetration, phi, seed, params=None):
+def cooking_load_households(n_households, penetration, phi, seed, params=None):
+    """(8760 kW village cooking load, (n_cook, 12) kWh per cooking household
+    and month), both from the same simulated meals."""
     key = (n_households, penetration, phi, seed, repr(params))
     if key not in _COOK_CACHE:
         _COOK_CACHE[key] = build_cooking_load(n_households, penetration, phi,
-                                              params=params, seed=seed)
+                                              params=params, seed=seed,
+                                              return_household_monthly=True)
     return _COOK_CACHE[key]
+
+
+def cooking_load(n_households, penetration, phi, seed, params=None):
+    return cooking_load_households(n_households, penetration, phi, seed, params)[0]
+
+
+def households_monthly_demand(appliances, base, cook_hh, n_households, seed):
+    """(n, 12) appliance kWh and (n, 12) cooking kWh per household and month,
+    year 1. Appliance sets are drawn per household from the ownership shares
+    and rescaled so each month's total equals the RAMP village load `base`;
+    cooking households (the first n_cook rows) carry their own meals."""
+    nc = household_noncooking_monthly(appliances, n_households, seed)
+    agg = np.add.reduceat(base, MONTH_EDGES[:-1])
+    nc = nc * (agg / nc.sum(axis=0).clip(min=1e-12))[None, :]
+    ck = np.zeros((n_households, 12))
+    ck[:len(cook_hh)] = cook_hh
+    return nc, ck
 
 
 def anchor_profile(kwh_per_day, window=(8, 17), days_per_week=6):
@@ -56,7 +77,10 @@ def make_load_builder(cfg, n_households, penetration, phi, seed,
     builder then carries `.anchor(year)` so revenue can bill it separately.
     """
     base = build_noncooking_load(cfg["appliances"], n_households, None, seed=seed)
-    cook = cooking_load(n_households, penetration, phi, seed, cooking_params)
+    cook, cook_hh = cooking_load_households(n_households, penetration, phi, seed,
+                                            cooking_params)
+    nc_hh, ck_hh = households_monthly_demand(cfg["appliances"], base, cook_hh,
+                                             n_households, seed)
     growth = cfg["demand"]["annual_growth_rate"]
     cook_growth = cfg["demand"].get("cooking_growth_rate", growth)
     anchor = anchor_profile(anchor_kwh_day) if anchor_kwh_day else None
@@ -68,6 +92,9 @@ def make_load_builder(cfg, n_households, penetration, phi, seed,
     builder.cooking = cook
     builder.cooking_in_year = lambda year: cook * (1 + cook_growth) ** (year - 1)
     builder.noncooking_in_year = lambda year: base * (1 + growth) ** (year - 1)
+    # each household's own monthly use, so bills follow its own band
+    builder.households_monthly = lambda year: (nc_hh * (1 + growth) ** (year - 1),
+                                               ck_hh * (1 + cook_growth) ** (year - 1))
     if anchor is not None:
         builder.anchor = lambda year: anchor
     return builder

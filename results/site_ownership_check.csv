@@ -11,9 +11,9 @@ rwanda,lcoe_full,0.8067078343,0.8033392607,-0.4175704694
 rwanda,lcoe_reduction_pct,63.41905545,61.0232139,-3.77779444
 rwanda,battery_avoided_pct_phi_max,13.88888889,16.21621622,16.75675676
 rwanda,tou_lcoe_change_pct,-3.919502664,-4.105580887,4.747495763
-rwanda,cost_reflective_multiple,6.929097738,6.823219031,-1.528030213
-rwanda,opsub_usd_per_connection_year,302.2670746,305.5953979,1.10112005
-rwanda,incremental_usd_per_cooking_hh_year,118.7229156,120.1820374,1.229014379
+rwanda,cost_reflective_multiple,6.897514706,6.789990139,-1.558888548
+rwanda,opsub_usd_per_connection_year,302.0381927,305.3379059,1.092482081
+rwanda,incremental_usd_per_cooking_hh_year,119.3523407,120.8686829,1.270475429
 rwanda,band_factor_year1,2.132776734,2.153550469,0.9740229882
 rwanda,census_ratio_radio,77,83.5,8.441558442
 rwanda,census_ratio_television,5,7.8,56
@@ -30,9 +30,9 @@ kenya,lcoe_full,0.7367644415,0.7261217363,-1.444519385
 kenya,lcoe_reduction_pct,46.87577308,43.83622449,-6.48426338
 kenya,battery_avoided_pct_phi_max,23.25581395,20.45454545,-12.04545455
 kenya,tou_lcoe_change_pct,-6.567179181,-6.042436271,-7.990385152
-kenya,cost_reflective_multiple,6.40024403,6.308216719,-1.4378719
-kenya,opsub_usd_per_connection_year,320.854187,324.344635,1.087861134
-kenya,incremental_usd_per_cooking_hh_year,108.3564758,109.2815399,0.8537229361
+kenya,cost_reflective_multiple,6.507950608,6.404244384,-1.593531204
+kenya,opsub_usd_per_connection_year,321.8364716,325.2601624,1.063798264
+kenya,incremental_usd_per_cooking_hh_year,111.1507416,112.6098633,1.312741313
 kenya,band_factor_year1,1.359143328,1.359143328,0
 kenya,census_ratio_radio,58.5,61.2,4.615384615
 kenya,census_ratio_television,26.9,27.8,3.345724907

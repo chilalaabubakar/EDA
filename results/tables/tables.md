@@ -40,15 +40,15 @@
 
 | Households cooking | Rwanda NPV, US$ million | Rwanda subsidy, US$/connection/yr | Rwanda extra per cooking household, US$/yr | Kenya NPV, US$ million | Kenya subsidy, US$/connection/yr | Kenya extra per cooking household, US$/yr |
 |---|---|---|---|---|---|---|
-| 0% | −0.41 | 184 | – | −0.48 | 212 | – |
-| 50% | −0.57 | 253 | 139 | −0.61 | 271 | 117 |
-| 100% | −0.68 | 302 | 119 | −0.72 | 321 | 108 |
+| 0% | −0.41 | 183 | – | −0.47 | 211 | – |
+| 50% | −0.54 | 242 | 119 | −0.59 | 264 | 107 |
+| 100% | −0.68 | 302 | 119 | −0.72 | 322 | 111 |
 
 ### Table 6
 
 | Tariff | Rwanda price, US$/kWh | Rwanda bill, US$/month | Rwanda subsidy, US$/connection/yr | Rwanda extra per cooking household, US$/yr | Kenya price, US$/kWh | Kenya bill, US$/month | Kenya subsidy, US$/connection/yr | Kenya extra per cooking household, US$/yr |
 |---|---|---|---|---|---|---|---|---|
-| National tariff, base charges (base scenario) | $0.13 | $4.78 | 302 | 119 | $0.13 | $5.45 | 321 | 108 |
+| National tariff, base charges (base scenario) | $0.13 | $4.78 | 302 | 119 | $0.13 | $5.45 | 322 | 111 |
 | National tariff, all charges (US$0.20/kWh) | – | – | – | – | $0.20 | $8.52 | 287 | 90 |
 | Site tariff, KES 40/kWh (Oloika) | $0.31 | $11.40 | 231 | 67 | $0.31 | $13.21 | 236 | 55 |
 | Site tariff, US$0.56/kWh (AMDA model) | $0.56 | $20.60 | 133 | −13 | $0.56 | $23.85 | 120 | −24 |
@@ -58,54 +58,54 @@
 
 | Input changed | Rwanda LCOE, no cooking | Rwanda LCOE, full cooking | Rwanda NPV, US$ million | Rwanda subsidy, US$/connection/yr | Rwanda extra per cooking household | Kenya LCOE, no cooking | Kenya LCOE, full cooking | Kenya NPV, US$ million | Kenya subsidy, US$/connection/yr | Kenya extra per cooking household |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Base case | $2.21 | $0.81 | −0.68 | 302 | 119 | $1.39 | $0.74 | −0.72 | 321 | 108 |
-| Capital cost: 30% lower | $1.75 | $0.61 | −0.48 | 214 | 69 | $1.08 | $0.55 | −0.50 | 225 | 62 |
-| Capital cost: 30% higher | $2.66 | $1.01 | −0.87 | 390 | 168 | $1.69 | $0.92 | −0.93 | 417 | 155 |
-| Operating cost: 50% lower | $1.81 | $0.71 | −0.58 | 259 | 109 | $1.17 | $0.65 | −0.62 | 276 | 99 |
-| Operating cost: 50% higher | $2.60 | $0.91 | −0.77 | 346 | 129 | $1.61 | $0.82 | −0.82 | 366 | 118 |
-| Discount rate: 8% | $1.86 | $0.67 | −0.72 | 245 | 89 | $1.16 | $0.61 | −0.76 | 259 | 80 |
-| Discount rate: 20% | $2.99 | $1.10 | −0.63 | 429 | 186 | $1.89 | $1.01 | −0.67 | 458 | 171 |
-| Battery cost: US$150/kWh | $2.06 | $0.71 | −0.58 | 259 | 90 | $1.25 | $0.64 | −0.60 | 270 | 79 |
-| Battery cost: US$450/kWh | $2.36 | $0.90 | −0.77 | 345 | 149 | $1.51 | $0.84 | −0.83 | 372 | 138 |
-| Appliance demand growth: none | $2.37 | $0.81 | −0.66 | 295 | 123 | $1.46 | $0.73 | −0.68 | 305 | 109 |
-| Appliance demand growth: 5% a year | $2.00 | $0.82 | −0.72 | 320 | 117 | $1.30 | $0.75 | −0.79 | 354 | 110 |
-| Cooking energy: 0.87 kWh a day | $2.21 | $0.84 | −0.65 | 290 | 106 | $1.39 | $0.76 | −0.69 | 306 | 94 |
-| Cooking energy: 2.0 kWh a day | $2.21 | $0.66 | −0.88 | 395 | 211 | $1.39 | $0.62 | −0.98 | 436 | 223 |
-| Bills collected: 100% | $2.21 | $0.81 | −0.66 | 297 | 114 | $1.39 | $0.74 | −0.70 | 314 | 103 |
-| Bills collected: 80% | $2.21 | $0.81 | −0.69 | 308 | 124 | $1.39 | $0.74 | −0.73 | 327 | 113 |
-| Unserved demand allowed: 10% | $2.18 | $0.79 | −0.64 | 286 | 107 | $1.36 | $0.71 | −0.67 | 297 | 94 |
-| Unserved demand allowed: 2% | $2.26 | $0.85 | −0.73 | 327 | 137 | $1.44 | $0.79 | −0.79 | 353 | 130 |
-| All cost inputs together: all favourable | $1.13 | $0.42 | −0.38 | 129 | 36 | $0.72 | $0.39 | −0.40 | 134 | 31 |
-| All cost inputs together: all adverse | $4.08 | $1.50 | −0.89 | 608 | 273 | $2.58 | $1.37 | −0.95 | 651 | 253 |
+| Base case | $2.21 | $0.81 | −0.68 | 302 | 119 | $1.39 | $0.74 | −0.72 | 322 | 111 |
+| Capital cost: 30% lower | $1.75 | $0.61 | −0.48 | 214 | 70 | $1.08 | $0.55 | −0.51 | 226 | 65 |
+| Capital cost: 30% higher | $2.66 | $1.01 | −0.87 | 390 | 169 | $1.69 | $0.92 | −0.94 | 418 | 157 |
+| Operating cost: 50% lower | $1.81 | $0.71 | −0.58 | 259 | 109 | $1.17 | $0.65 | −0.62 | 277 | 102 |
+| Operating cost: 50% higher | $2.60 | $0.91 | −0.77 | 345 | 129 | $1.61 | $0.82 | −0.82 | 367 | 120 |
+| Discount rate: 8% | $1.86 | $0.67 | −0.72 | 245 | 89 | $1.16 | $0.61 | −0.77 | 260 | 83 |
+| Discount rate: 20% | $2.99 | $1.10 | −0.63 | 429 | 186 | $1.89 | $1.01 | −0.67 | 459 | 174 |
+| Battery cost: US$150/kWh | $2.06 | $0.71 | −0.58 | 259 | 90 | $1.25 | $0.64 | −0.61 | 271 | 82 |
+| Battery cost: US$450/kWh | $2.36 | $0.90 | −0.77 | 345 | 149 | $1.51 | $0.84 | −0.84 | 373 | 141 |
+| Appliance demand growth: none | $2.37 | $0.81 | −0.66 | 295 | 123 | $1.46 | $0.73 | −0.69 | 306 | 112 |
+| Appliance demand growth: 5% a year | $2.00 | $0.82 | −0.72 | 320 | 118 | $1.30 | $0.75 | −0.79 | 354 | 113 |
+| Cooking energy: 0.87 kWh a day | $2.21 | $0.84 | −0.65 | 290 | 107 | $1.39 | $0.76 | −0.69 | 309 | 98 |
+| Cooking energy: 2.0 kWh a day | $2.21 | $0.66 | −0.88 | 395 | 212 | $1.39 | $0.62 | −0.97 | 434 | 223 |
+| Bills collected: 100% | $2.21 | $0.81 | −0.66 | 296 | 114 | $1.39 | $0.74 | −0.71 | 315 | 106 |
+| Bills collected: 80% | $2.21 | $0.81 | −0.69 | 308 | 124 | $1.39 | $0.74 | −0.74 | 328 | 116 |
+| Unserved demand allowed: 10% | $2.18 | $0.79 | −0.64 | 286 | 108 | $1.36 | $0.71 | −0.67 | 299 | 97 |
+| Unserved demand allowed: 2% | $2.26 | $0.85 | −0.73 | 327 | 138 | $1.44 | $0.79 | −0.79 | 354 | 133 |
+| All cost inputs together: all favourable | $1.13 | $0.42 | −0.38 | 129 | 37 | $0.72 | $0.39 | −0.40 | 135 | 34 |
+| All cost inputs together: all adverse | $4.08 | $1.50 | −0.89 | 608 | 274 | $2.58 | $1.37 | −0.95 | 652 | 256 |
 
 ### Table S3
 
 | Design | Rwanda LCOE, no cooking | Rwanda LCOE, full cooking | Rwanda NPV, US$ million | Rwanda subsidy, US$/connection/yr | Rwanda extra per cooking household | Kenya LCOE, no cooking | Kenya LCOE, full cooking | Kenya NPV, US$ million | Kenya subsidy, US$/connection/yr | Kenya extra per cooking household |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Base case (two-stage solar and battery) | $2.21 | $0.81 | −0.68 | 302 | 119 | $1.39 | $0.74 | −0.72 | 321 | 108 |
-| Single-stage build, sized for the worst of 20 years | $2.29 | $0.83 | −0.71 | 318 | 127 | $1.47 | $0.77 | −0.76 | 341 | 114 |
-| Commercial anchor load, 120 kWh a day | $1.11 | $0.69 | −0.69 | 307 | 113 | $0.91 | $0.64 | −0.75 | 335 | 108 |
-| Backup generator, diesel at US$1.00 a litre | $1.98 | $0.69 | −0.58 | 258 | 92 | $1.22 | $0.63 | −0.61 | 273 | 86 |
-| Backup generator, diesel at US$1.50 a litre | $2.11 | $0.78 | −0.67 | 300 | 123 | $1.33 | $0.72 | −0.72 | 319 | 114 |
-| Backup generator, diesel at US$2.00 a litre | $2.15 | $0.81 | −0.70 | 312 | 131 | $1.36 | $0.74 | −0.74 | 331 | 121 |
-| Anchor load and backup generator (diesel US$1.50) | $1.05 | $0.67 | −0.68 | 303 | 115 | $0.87 | $0.62 | −0.74 | 330 | 109 |
+| Base case (two-stage solar and battery) | $2.21 | $0.81 | −0.68 | 302 | 119 | $1.39 | $0.74 | −0.72 | 322 | 111 |
+| Single-stage build, sized for the worst of 20 years | $2.29 | $0.83 | −0.71 | 318 | 127 | $1.47 | $0.77 | −0.77 | 342 | 116 |
+| Commercial anchor load, 120 kWh a day | $1.11 | $0.69 | −0.69 | 307 | 114 | $0.91 | $0.64 | −0.75 | 336 | 111 |
+| Backup generator, diesel at US$1.00 a litre | $1.98 | $0.69 | −0.58 | 257 | 92 | $1.22 | $0.63 | −0.61 | 274 | 88 |
+| Backup generator, diesel at US$1.50 a litre | $2.11 | $0.78 | −0.67 | 299 | 123 | $1.33 | $0.72 | −0.72 | 320 | 117 |
+| Backup generator, diesel at US$2.00 a litre | $2.15 | $0.81 | −0.70 | 311 | 131 | $1.36 | $0.74 | −0.74 | 331 | 123 |
+| Anchor load and backup generator (diesel US$1.50) | $1.05 | $0.67 | −0.68 | 303 | 115 | $0.87 | $0.62 | −0.74 | 331 | 112 |
 
 ### Table S4a
 
 | Capital grant | Rwanda, US$/connection/yr | Rwanda, US$/village/yr | Kenya, US$/connection/yr | Kenya, US$/village/yr |
 |---|---|---|---|---|
-| None | 302 | 91,000 | 321 | 96,000 |
-| 50% | 179 | 54,000 | 188 | 56,000 |
-| 95% | 68 | 21,000 | 68 | 20,000 |
+| None | 302 | 91,000 | 322 | 97,000 |
+| 50% | 179 | 54,000 | 189 | 57,000 |
+| 95% | 68 | 20,000 | 69 | 21,000 |
 
 ### Table S4b
 
 | Discount rate | Rwanda LCOE | Rwanda break-even tariff | Rwanda multiple | Kenya LCOE | Kenya break-even tariff | Kenya multiple |
 |---|---|---|---|---|---|---|
-| 8% | $0.67 | $0.75 | 5.8× | $0.61 | $0.68 | 5.3× |
-| 12% | $0.81 | $0.90 | 6.9× | $0.74 | $0.82 | 6.4× |
-| 15% | $0.91 | $1.01 | 7.9× | $0.84 | $0.93 | 7.3× |
-| 20% | $1.10 | $1.22 | 9.5× | $1.01 | $1.12 | 8.8× |
+| 8% | $0.67 | $0.75 | 5.8× | $0.61 | $0.68 | 5.4× |
+| 12% | $0.81 | $0.90 | 6.9× | $0.74 | $0.82 | 6.5× |
+| 15% | $0.91 | $1.01 | 7.8× | $0.84 | $0.93 | 7.4× |
+| 20% | $1.10 | $1.22 | 9.4× | $1.01 | $1.12 | 8.9× |
 
 ### Table S5
 
@@ -121,22 +121,22 @@
 
 | Firewood displaced: basis | Share non-renewable | Rwanda wood, t/household/yr | Rwanda CO2 avoided, t/household/yr | Rwanda extra subsidy, US$/t CO2 | Kenya wood, t/household/yr | Kenya CO2 avoided, t/household/yr | Kenya extra subsidy, US$/t CO2 |
 |---|---|---|---|---|---|---|---|
-| Equal useful cooking energy | 10% | 0.45 | 0.08 | 1,512 | 0.45 | 0.08 | 1,380 |
-| Equal useful cooking energy | 30% | 0.45 | 0.24 | 504 | 0.45 | 0.24 | 460 |
-| Equal useful cooking energy | 50% | 0.45 | 0.39 | 302 | 0.45 | 0.39 | 276 |
-| Equal useful cooking energy | 80% | 0.45 | 0.63 | 189 | 0.45 | 0.63 | 172 |
-| CDM default, 0.5 t per person per year | 10% | 2.00 | 0.35 | 340 | 2.00 | 0.35 | 310 |
-| CDM default, 0.5 t per person per year | 30% | 2.00 | 1.05 | 113 | 2.00 | 1.05 | 103 |
-| CDM default, 0.5 t per person per year | 50% | 2.00 | 1.75 | 68 | 2.00 | 1.75 | 62 |
-| CDM default, 0.5 t per person per year | 80% | 2.00 | 2.80 | 42 | 2.00 | 2.80 | 39 |
+| Equal useful cooking energy | 10% | 0.45 | 0.08 | 1,520 | 0.45 | 0.08 | 1,415 |
+| Equal useful cooking energy | 30% | 0.45 | 0.24 | 507 | 0.45 | 0.24 | 472 |
+| Equal useful cooking energy | 50% | 0.45 | 0.39 | 304 | 0.45 | 0.39 | 283 |
+| Equal useful cooking energy | 80% | 0.45 | 0.63 | 190 | 0.45 | 0.63 | 177 |
+| CDM default, 0.5 t per person per year | 10% | 2.00 | 0.35 | 342 | 2.00 | 0.35 | 318 |
+| CDM default, 0.5 t per person per year | 30% | 2.00 | 1.05 | 114 | 2.00 | 1.05 | 106 |
+| CDM default, 0.5 t per person per year | 50% | 2.00 | 1.75 | 68 | 2.00 | 1.75 | 64 |
+| CDM default, 0.5 t per person per year | 80% | 2.00 | 2.80 | 43 | 2.00 | 2.80 | 40 |
 
 ### Table R1
 
 | Step (cumulative) | Rwanda LCOE, no cooking | Rwanda LCOE, full cooking | Rwanda NPV, US$ million | Rwanda subsidy, US$/connection/yr | Rwanda extra per cooking household | Kenya LCOE, no cooking | Kenya LCOE, full cooking | Kenya NPV, US$ million | Kenya subsidy, US$/connection/yr | Kenya extra per cooking household |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 first submission | $2.68 | $1.08 | −1.29 | 671 | 368 | $1.72 | $0.99 | −1.39 | 722 | 354 |
-| 1 operating cost constant in real terms | $2.38 | $1.03 | −1.22 | 644 | 368 | $1.57 | $0.95 | −1.32 | 695 | 354 |
-| 2 operating cost split into customer and plant parts | $2.32 | $1.11 | −1.32 | 690 | 420 | $1.58 | $1.02 | −1.43 | 746 | 403 |
-| 3 cooking energy does not grow; appliance demand grows 2% a year | $2.29 | $0.83 | −0.71 | 368 | 153 | $1.47 | $0.77 | −0.76 | 395 | 138 |
-| 4 two-stage build | $2.21 | $0.81 | −0.68 | 348 | 143 | $1.39 | $0.74 | −0.72 | 370 | 131 |
-| 5 target return equal to the discount rate (this paper) | $2.21 | $0.81 | −0.68 | 302 | 119 | $1.39 | $0.74 | −0.72 | 321 | 108 |
+| 0 first submission | $2.68 | $1.08 | −1.28 | 670 | 369 | $1.72 | $0.99 | −1.39 | 721 | 356 |
+| 1 operating cost constant in real terms | $2.38 | $1.03 | −1.21 | 643 | 369 | $1.57 | $0.95 | −1.32 | 694 | 356 |
+| 2 operating cost split into customer and plant parts | $2.32 | $1.11 | −1.32 | 690 | 422 | $1.58 | $1.02 | −1.43 | 746 | 405 |
+| 3 cooking energy does not grow; appliance demand grows 2% a year | $2.29 | $0.83 | −0.71 | 368 | 154 | $1.47 | $0.77 | −0.77 | 396 | 141 |
+| 4 two-stage build | $2.21 | $0.81 | −0.68 | 348 | 144 | $1.39 | $0.74 | −0.72 | 371 | 134 |
+| 5 target return equal to the discount rate (this paper) | $2.21 | $0.81 | −0.68 | 302 | 119 | $1.39 | $0.74 | −0.72 | 322 | 111 |

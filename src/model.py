@@ -364,16 +364,17 @@ def household_revenue(hh_kwh, hh_day_kwh, cfg, tariff_mode):
 
     hh_kwh: (n, 12) served kWh per household and month. hh_day_kwh: the part of
     it in the daytime discount window (only used when tariff_mode == "tou").
-    Each household's monthly use sets its own band (Rwanda: its own blocks);
-    a daytime discount lowers that household's price for its daytime units,
-    never below zero, as tariff_revenue() does for the mean household.
+    Each household's monthly use sets its own band (Rwanda: its own blocks).
+    A daytime discount is a credit of d per daytime kWh against the
+    household's monthly bill, which it never takes below zero. Income is then
+    linear in d wherever bills stay positive, which ensemble.py relies on.
     """
     t = cfg["tariff"]
-    rate = band_rates(hh_kwh, t)
+    bill = band_rates(hh_kwh, t) * hh_kwh
     d = t["daytime_discount_per_kwh"] if tariff_mode == "tou" else 0.0
-    day = np.asarray(hh_day_kwh, dtype=float) if d else 0.0
-    rev = rate * (hh_kwh - day) + np.maximum(rate - d, 0.0) * day
-    return float(np.sum(rev) * t["collection_rate"])
+    if d:
+        bill = np.maximum(bill - d * np.asarray(hh_day_kwh, dtype=float), 0.0)
+    return float(np.sum(bill) * t["collection_rate"])
 
 
 def household_served_monthly(served_hh, parts, hh_parts, day_mask=None):

@@ -1,5 +1,35 @@
 # Revision plan: status, findings, and manuscript changes
 
+## Household billing (7 Dec 2026)
+
+The finance model billed every household as the village's average household
+(`model.tariff_revenue`). Under Rwanda's telescopic blocks and Kenya's
+whole-month bands that understates income, most when only some households
+cook: with half the village cooking, the average household uses about 22 kWh
+a month and pays almost only the lifeline price, while every cooking household
+buys about half its energy at the higher price. `household_bands.py` had
+measured the error but the finance model did not use it.
+
+| Change | Code and test |
+|---|---|
+| Each household is billed on its own monthly use. The load builder carries each household's monthly appliance and cooking use (appliance sets drawn from the ownership shares and scaled to the RAMP total; each cooking household's own meals). Each hour's served energy is shared between appliance and cooking load in proportion to demand, then among households in proportion to their use | `model.household_revenue`, `model.household_served_monthly`, `run_scenarios.make_load_builder`; `tests/test_household_billing.py` |
+| The daytime discount is a credit per daytime kWh against each household's bill, never below zero, so income stays linear in the discount (`ensemble.py` relies on this) | `test_daytime_discount_is_a_credit_so_income_is_linear_in_it`, `test_break_even_discount_uses_up_the_gain` |
+| `tariff['billing'] = "mean"` keeps the old method for comparison; flat tariffs are unaffected | `test_mean_switch_reproduces_the_old_method` |
+
+Costs, LCOE, system sizes, reliability and the weather and daytime-discount
+results do not change. What changes is income and therefore NPV, the subsidy
+and the price paid:
+
+| | Rwanda, before → now | Kenya, before → now |
+|---|---|---|
+| Subsidy per household per year, 0 / 50 / 100% cooking | $184 / $253 / $302 → $183 / $242 / $302 | $212 / $271 / $321 → $211 / $264 / $322 |
+| Extra subsidy per cooking household, 50% / 100% cooking | $139 / $119 → $119 / $119 | $117 / $108 → $107 / $111 |
+| Average price paid, 0 / 50 / 100% cooking (US$/kWh) | 0.061 / 0.073 / 0.129 → 0.072 / 0.121 / 0.130 | 0.094 / 0.100 / 0.128 → 0.106 / 0.121 / 0.126 |
+| Error from billing the average household instead, year 1, 0 / 50 / 100% | −12% / −41% / −0.4% of income | −10% / −22% / +1.6% |
+
+The extra subsidy per cooking household is now nearly the same at 50% and
+100% adoption, as it should be when each cooking household adds the same load.
+
 ## Review revision (11 Nov 2026): current base case and results
 
 A peer review of the first submission found the paper clear and transparent
@@ -32,21 +62,21 @@ reproduces the first submission (`test_previous_base_case_is_recoverable`).
 | LCOE, 0 → 100% cooking | $2.21 → $0.81 (−63%) | $1.39 → $0.74 (−47%) |
 | Least-cost system, 100% cooking (stage 1 → stage 2) | 135 → 150 kW, 340 → 380 kWh | 145 → 160 kW, 400 → 460 kWh |
 | Solar output spilled, 0% / 100% cooking | 28% / 21% | 29% / 23% |
-| Operator's NPV at the national tariff, 0 → 100% cooking | −$0.41M → −$0.68M (+65%) | −$0.48M → −$0.72M (+51%) |
-| Operating subsidy per connection per year, 0 / 50 / 100% cooking | $184 / $253 / $302 | $212 / $271 / $321 |
-| Extra subsidy per cooking household per year (24-seed mean) | $119 ($120) | $108 ($110) |
+| Operator's NPV at the national tariff, 0 → 100% cooking | −$0.41M → −$0.68M (+65%) | −$0.47M → −$0.72M (+53%) |
+| Operating subsidy per connection per year, 0 / 50 / 100% cooking | $183 / $242 / $302 | $211 / $264 / $322 |
+| Extra subsidy per cooking household per year (24-seed mean) | $119 ($120) | $111 ($113) |
 | Cost of supplying cooking energy / price paid for it | $0.47 / $0.14 per kWh | $0.43 / $0.14 per kWh |
-| Extra subsidy per tonne of CO2 avoided | $189 to $1,512 (useful energy); $42 to $340 (CDM default) | $172 to $1,380; $39 to $310 |
-| Break-even tariff, 12% (multiple of price paid) | $0.90 (6.9×) | $0.82 (6.4×) |
+| Extra subsidy per tonne of CO2 avoided | $190 to $1,520 (useful energy); $43 to $342 (CDM default) | $177 to $1,415; $40 to $318 |
+| Break-even tariff, 12% (multiple of price paid) | $0.90 (6.9×) | $0.82 (6.5×) |
 | Subsidy / extra per cooking household at KES 40/kWh | $231 / $67 | $236 / $55 |
 | Subsidy / extra per cooking household at US$0.56/kWh | $133 / −$13 | $120 / −$24 |
-| Subsidy with a 50% / 95% capital grant | $179 / $68 | $188 / $68 |
+| Subsidy with a 50% / 95% capital grant | $179 / $68 | $189 / $69 |
 | Price rise for a cooking household, year 1 / year 20 | 2.1× / 2.2× | 1.4× / 1.4× |
 | Batteries saved, half of supper cooking moved (24 seeds) | 15% (13 to 16) | 23% (22 to 23) |
 | Break-even daytime discount, by share moved | 3.6 to 8.7 ¢/kWh | 3.7 to 11.4 ¢/kWh |
 | Cooking peak, 10 to 20% moved / 50% moved | −9 to −7% / +32% | same |
-| Extra subsidy per cooking household: single inputs / cost inputs together | $69 to $211 / $36 to $273 | $62 to $223 / $31 to $253 |
-| Extra subsidy per cooking household across alternative designs | $92 to $131 | $86 to $121 |
+| Extra subsidy per cooking household: single inputs / cost inputs together | $70 to $212 / $37 to $274 | $65 to $224 / $34 to $256 |
+| Extra subsidy per cooking household across alternative designs | $92 to $131 | $88 to $123 |
 | Median-weather-year sizing: LCOE / years breaching 5% | −2% / 7 of 20 | −2% / 4 of 20 |
 | Model solar per customer vs installed Ringiti, no cooking | | 179 W vs 143 W |
 

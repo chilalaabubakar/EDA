@@ -97,3 +97,16 @@ def test_daytime_discount_lowers_household_bills():
     flat, _ = simulate(cfg, SIZING, b, RES, tariff_mode="flat")
     tou, _ = simulate(cfg, SIZING, b, RES, tariff_mode="tou")
     assert tou.revenue_households.sum() < flat.revenue_households.sum()
+
+
+def test_daytime_discount_is_a_credit_so_income_is_linear_in_it():
+    """ensemble.py extrapolates the break-even discount from two small
+    discounts, so income must fall in proportion to the discount."""
+    b = make_load_builder(_cfg(), 300, 1.0, 0.5, 42)
+    rev = []
+    for d in (0.0, 0.05, 0.10):
+        cfg = _cfg()
+        cfg["tariff"] = {**cfg["tariff"], "daytime_discount_per_kwh": d}
+        df, _ = simulate(cfg, SIZING, b, RES, tariff_mode="tou")
+        rev.append(df.revenue_households.sum())
+    assert rev[0] - rev[1] == pytest.approx(rev[1] - rev[2], rel=1e-6)

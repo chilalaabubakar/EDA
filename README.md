@@ -21,15 +21,6 @@ levelised cost is not that measure. It falls with cooking mostly because
 per-connection costs are divided by more kilowatt-hours, while the operator's
 loss grows.
 
-## Branches
-
-| Branch | What it holds |
-|---|---|
-| `main` | The study used for the final report (December 2026): the revised model, the research notebook in `notebooks/`, and household-level billing |
-| `npj-extension` | The npj extension (11 November 2026): the revised base case and the analyses the review asked for, before the research notebook and household billing |
-| `midterm-exploration` | The midterm exploration (13 October 2026): the model and results before the review revision |
-| `case-study-4-uganda-health`, `case-study-4-uganda-notebook`, `case-study-5-paygo`, `mf4ml-reference` | Other course work, separate from this model |
-
 ## What the model does
 
 1. **Household demand** (`src/load_builder.py`, `src/mtf_appliances.py`):

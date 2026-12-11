@@ -21,6 +21,15 @@ levelised cost is not that measure. It falls with cooking mostly because
 per-connection costs are divided by more kilowatt-hours, while the operator's
 loss grows.
 
+## Branches
+
+| Branch | What it holds |
+|---|---|
+| `main` | The study used for the final report (December 2026): the revised model, the research notebook in `notebooks/`, and household-level billing |
+| `npj-extension` | The npj extension (11 November 2026): the revised base case and the analyses the review asked for, before the research notebook and household billing |
+| `midterm-exploration` | The midterm exploration (13 October 2026): the model and results before the review revision |
+| `case-study-4-uganda-health`, `case-study-4-uganda-notebook`, `case-study-5-paygo`, `mf4ml-reference` | Other course work, separate from this model |
+
 ## What the model does
 
 1. **Household demand** (`src/load_builder.py`, `src/mtf_appliances.py`):
@@ -36,7 +45,8 @@ loss grows.
 4. **Finance and tariffs** (`src/model.py`, `src/viability.py`,
    `src/operating_subsidy.py`): levelised cost, net present value, the
    break-even tariff, the operating subsidy that closes the gap, and the part
-   of that subsidy due to cooking, under each tariff scenario.
+   of that subsidy due to cooking, under each tariff scenario. Each household
+   is billed on its own monthly use, so its own use sets its block or band.
 5. **Sensitivity** (`src/sensitivity.py`): the system re-sized for a low and a
    high value of each main input, three alternative designs (single stage,
    commercial anchor load, backup diesel generator), and a bridge from the
